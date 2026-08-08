@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+  margin: 0;
+  background: pink;
+  font-family: sans-serif;
+  text-align: center;
+  color: white;
+}
+
+/* tengah */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* tombol */
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* tombol iya */
+#yes {
+  background: white;
+  color: pink;
+}
+
+/* tombol ngga */
+#no {
+  position: absolute;
+  background: hotpink;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- layar awal -->
+<div id="awal" class="center">
+  <h1>Maafin aku? 💔</h1>
+  <button id="yes" onclick="lanjut()">IYA</button>
+  <button id="no">NGGA</button>
+</div>
+
+<!-- layar kedua -->
+<div id="kedua" class="center" style="display:none;">
+  <h1>🥺</h1>
+  <p id="teks"></p>
+</div>
+
+<script>
+// tombol NGGA kabur
+document.getElementById("no").onmouseover = function() {
+  this.style.left = Math.random() * window.innerWidth + "px";
+  this.style.top = Math.random() * window.innerHeight + "px";
+}
+
+// teks lu (bisa diganti)
+let pesan = "maafin aku ya?...\nmaaf kalo kamu ngira aku selalu nyari masalah, jujur aku gapernah mau kita ribut soalnya ngadepin ego kamu tuh susah banget\nlebih baik cape ngadepin ego kamu di banding ngejalanin hidup after kehilangan kamu, mungkin kamu setelah kita selesai langsung ngerasa baik baik aja tapi buat aku ngga, berat banget rasanya kehilangan orang yang lagi aku usahain banget. i know mungkin cara ini bakal kelitan garing dimata kamu atau mungkin kamu benci, \npart tersedihnya tuh ketika aku selalu berusaha untuk jadi yang terbaik buat kamu, bahkan rela lebih mentingin kamu dari pada aku sendiri. tapi aku gagal, gagal jadi tempaat tenang buat kamu:( \nkalo aja waktu bisa di putar aku pengen kembali kemasa dulu awal kita ketemu \nmaaf aku kangen kita";
+
+// typing effect
+function ketik(teks, elemen) {
+  let i = 0;
+  function jalan() {
+    if (i < teks.length) {
+      if (teks[i] == "\n") {
+        elemen.innerHTML += "<br>";
+      } else {
+        elemen.innerHTML += teks[i];
+      }
+      i++;
+      setTimeout(jalan, 40);
+    }
+  }
+  jalan();
+}
+
+// klik iya
+function lanjut() {
+  document.getElementById("awal").style.display = "none";
+  document.getElementById("kedua").style.display = "block";
+  ketik(pesan, document.getElementById("teks"));
+}
+</script>
+
+</body>
+</html>
